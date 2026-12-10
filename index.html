@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nida Kara | Profesyonel Yaşam & Gelişim Koçu</title>
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ==========================================================================
+       TEMA DEĞİŞKENLERİ (VIP Gece Zümrüt & Sıcak Krem)
+       ========================================================================== */
+    :root,
+    [data-theme="dark"] {
+      --bg-primary: #091511;
+      --bg-secondary: #10231C;
+      --bg-glass: rgba(16, 35, 28, 0.62);
+      --bg-glass-strong: rgba(12, 27, 22, 0.84);
+      --bg-chip: rgba(212, 175, 55, 0.12);
+      --bg-chip-hover: rgba(212, 175, 55, 0.25);
+      --border-subtle: rgba(232, 207, 160, 0.16);
+      --border-gold: rgba(212, 175, 55, 0.45);
+      --text-primary: #F8F5EE;
+      --text-secondary: #C8D3CD;
+      --text-muted: #93A69C;
+      --accent-gold: #D4AF37;
+      --accent-gold-light: #E8CFA0;
+      --accent-emerald: #1B4D3E;
+      --shadow-card: 0 20px 50px rgba(0, 0, 0, 0.45);
+      --glow-gold: rgba(212, 175, 55, 0.16);
+      --glow-emerald: rgba(27, 77, 62, 0.35);
+      --input-bg: rgba(9, 21, 17, 0.72);
+      --radar-grid: rgba(232, 207, 160, 0.22);
+      --radar-fill: rgba(212, 175, 55, 0.26);
+      --radar-stroke: #E8CFA0;
+      --radar-label: #F8F5EE;
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #FAF7F2;
+      --bg-secondary: #F2ECE1;
+      --bg-glass: rgba(255, 255, 255, 0.78);
+      --bg-glass-strong: rgba(255, 255, 255, 0.94);
+      --bg-chip: rgba(27, 48, 40, 0.06);
+      --bg-chip-hover: rgba(212, 175, 55, 0.22);
+      --border-subtle: rgba(27, 48, 40, 0.12);
+      --border-gold: rgba(180, 140, 40, 0.5);
+      --text-primary: #1B3028;
+      --text-secondary: #3A4F46;
+      --text-muted: #60726A;
+      --accent-gold: #B88E28;
+      --accent-gold-light: #9A741B;
+      --accent-emerald: #1B3028;
+      --shadow-card: 0 18px 42px rgba(27, 48, 40, 0.08);
+      --glow-gold: rgba(212, 175, 55, 0.14);
+      --glow-emerald: rgba(27, 48, 40, 0.08);
+      --input-bg: #FFFFFF;
+      --radar-grid: rgba(27, 48, 40, 0.18);
+      --radar-fill: rgba(27, 48, 40, 0.18);
+      --radar-stroke: #1B3028;
+      --radar-label: #1B3028;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    .font-serif-luxury {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Arka Plan Ortam Işıkları */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 12% 18%, var(--glow-gold), transparent 40%),
+        radial-gradient(circle at 88% 25%, var(--glow-emerald), transparent 45%),
+        radial-gradient(circle at 50% 85%, var(--glow-gold), transparent 45%);
+    }
+
+    /* Cam Efekti (Glassmorphism) */
+    .glass-card {
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .glass-card:hover {
+      border-color: var(--border-gold);
+    }
+
+    .glass-card-lift:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.28), 0 0 24px var(--glow-gold);
+    }
+
+    .glass-nav {
+      background: var(--bg-glass-strong);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    /* Altın Buton */
+    .btn-gold {
+      background: linear-gradient(135deg, #D4AF37 0%, #E8CFA0 50%, #C59B27 100%);
+      color: #091511;
+      font-weight: 700;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(212, 175, 55, 0.38);
+      filter: brightness(1.05);
+    }
+
+    .btn-outline-gold {
+      border: 1px solid var(--border-gold);
+      color: var(--text-primary);
+      background: transparent;
+      transition: all 0.25s ease;
+    }
+
+    .btn-outline-gold:hover {
+      background: var(--bg-chip-hover);
+      transform: translateY(-2px);
+    }
+
+    /* Altın Metin Gradyanı */
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #D4AF37 0%, #F3DFA8 50%, #C59B27 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    [data-theme="light"] .text-gold-gradient {
+      background: linear-gradient(135deg, #9A741B 0%, #C59B27 50%, #7C5B12 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Kaydırma Animasyonu (Scroll Reveal) */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Özel Altın Range Slider */
+    input[type="range"].gold-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--border-subtle);
+      outline: none;
+    }
+
+    input[type="range"].gold-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #E8CFA0, #D4AF37);
+      border: 2px solid #091511;
+      cursor: pointer;
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.55);
+      transition: transform 0.2s ease;
+    }
+
+    input[type="range"].gold-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.18);
+    }
+
+    /* AI Yazıyor Animasyonu */
+    .typing-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--accent-gold);
+      display: inline-block;
+      animation: typingBounce 1.2s infinite ease-in-out;
+    }
+    .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes typingBounce {
+      0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+      40% { transform: scale(1.1); opacity: 1; }
+    }
+
+    /* Nefes Küresi Animasyonu */
+    .breath-orb {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #F3DFA8, #D4AF37 55%, #8A6B1A 100%);
+      box-shadow: 0 0 40px rgba(212, 175, 55, 0.45), inset 0 0 25px rgba(255, 255, 255, 0.4);
+      transform: scale(0.75);
+      transition: transform 4s ease-in-out, box-shadow 4s ease-in-out;
+    }
+
+    /* Form Elemanları */
+    .luxury-input {
+      background-color: var(--input-bg);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .luxury-input:focus {
+      outline: none;
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18);
+    }
+
+    /* SSS Akordeon */
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, opacity 0.35s ease;
+      opacity: 0;
+    }
+    .faq-item.open .faq-content {
+      max-height: 300px;
+      opacity: 1;
+    }
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    /* Özel Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-primary); }
+    ::-webkit-scrollbar-thumb { background: var(--border-gold); border-radius: 999px; }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#D4AF37] selection:text-[#091511]">
+  <!-- Ortam Işıkları -->
+  <div class="ambient-bg"></div>
+
+  <!-- ========================================================================
+       1. STICKY GLASSMORPHIC NAVBAR
+       ======================================================================== -->
+  <header class="glass-nav sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Marka Logosu -->
+        <a href="#hero" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center font-serif-luxury font-bold text-lg text-[#091511] bg-gradient-to-br from-[#F3DFA8] via-[#D4AF37] to-[#B68D23] shadow-lg">
+            NK
+          </div>
+          <div class="leading-tight">
+            <span class="font-serif-luxury text-lg font-bold tracking-wide block" style="color: var(--text-primary);">Nida Kara</span>
+            <span class="text-[11px] uppercase tracking-[0.2em]" style="color: var(--accent-gold-light);">Yaşam Koçluğu</span>
+          </div>
+        </a>
+
+        <!-- Masaüstü Menü -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium" style="color: var(--text-secondary);">
+          <a href="#hizmetler" class="hover:text-[#D4AF37] transition-colors">Hizmetler</a>
+          <a href="#nida-ai" class="hover:text-[#D4AF37] transition-colors flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Nida AI
+          </a>
+          <a href="#yasam-carki" class="hover:text-[#D4AF37] transition-colors">Yaşam Çarkı</a>
+          <a href="#nefes-studyosu" class="hover:text-[#D4AF37] transition-colors">Nefes Stüdyosu</a>
+          <a href="#paketler" class="hover:text-[#D4AF37] transition-colors">Paketler</a>
+          <a href="#yorumlar" class="hover:text-[#D4AF37] transition-colors">Yorumlar</a>
+        </nav>
+
+        <!-- Sağ Aksiyonlar -->
+        <div class="flex items-center gap-3">
+          <!-- Tema Değiştirici -->
+          <button id="themeToggle" aria-label="Tema Değiştir" class="w-10 h-10 rounded-xl glass-card flex items-center justify-center text-lg hover:scale-105 transition-transform" title="Gece / Gündüz Teması">
+            ☀️
+          </button>
+
+          <!-- Altın CTA -->
+          <a href="#on-gorusme" class="hidden sm:inline-flex items-center gap-2 btn-gold px-5 py-2.5 rounded-xl text-sm">
+            Ücretsiz Ön Görüşme
+          </a>
+
+          <!-- Mobil Menü Butonu -->
+          <button id="mobileMenuBtn" aria-label="Menü" class="lg:hidden w-10 h-10 rounded-xl glass-card flex items-center justify-center text-xl">
+            ☰
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobil Açılır Menü -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t px-6 py-5 space-y-4" style="border-color: var(--border-subtle); background: var(--bg-glass-strong);">
+      <div class="flex flex-col space-y-3 text-sm font-medium" style="color: var(--text-primary);">
+        <a href="#hizmetler" class="mobile-link py-1">Hizmetler</a>
+        <a href="#nida-ai" class="mobile-link py-1">✨ Nida AI Ön Değerlendirme</a>
+        <a href="#yasam-carki" class="mobile-link py-1">Yaşam Çarkı</a>
+        <a href="#nefes-studyosu" class="mobile-link py-1">Nefes Stüdyosu</a>
+        <a href="#paketler" class="mobile-link py-1">Paketler</a>
+        <a href="#yorumlar" class="mobile-link py-1">Yorumlar & SSS</a>
+      </div>
+      <a href="#on-gorusme" class="mobile-link block text-center btn-gold px-5 py-3 rounded-xl text-sm">
+        📅 Ücretsiz Ön Görüşme
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         2. SİNEMATİK HERO BÖLÜMÜ
+         ====================================================================== -->
+    <section id="hero" class="relative pt-14 pb-20 lg:pt-20 lg:pb-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+          <!-- Sol Metin Alanı -->
+          <div class="lg:col-span-7 space-y-7 reveal">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold tracking-[0.18em] uppercase border" style="background: var(--bg-chip); border-color: var(--border-gold); color: var(--accent-gold-light);">
+              ✦ Profesyonel Yaşam & Gelişim Koçu
+            </div>
+
+            <h1 class="font-serif-luxury text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.12] tracking-tight">
+              Nida Kara ile Hayatınızda <span class="text-gold-gradient">Yeni Bir Sayfa</span> Açın
+            </h1>
+
+            <blockquote class="border-l-2 pl-5 py-1 italic text-base sm:text-lg font-serif-luxury" style="border-color: var(--accent-gold); color: var(--accent-gold-light);">
+              “Değişim, doğru soruyu sormakla başlar; kalıcı dönüşüm ise cesaretle atılan net bir adımla.”
+            </blockquote>
+
+            <p class="text-base sm:text-lg leading-relaxed max-w-2xl" style="color: var(--text-secondary);">
+              Kariyerinizde, ilişkilerinizde veya iç dünyanızda tıkanıklık hissettiğiniz anlarda yönünüzü yeniden netleştirmeniz için yanınızdayım. Yargıdan uzak, tamamen size özel yapılandırılmış <strong>1'e 1 VIP online ve yüz yüze koçluk seansları</strong> ile potansiyelinizi somut sonuçlara dönüştürüyoruz.
+            </p>
+
+            <!-- CTA Butonları -->
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="#nida-ai" class="btn-gold px-7 py-4 rounded-2xl text-sm sm:text-base inline-flex items-center gap-2">
+                ✨ Nida AI Analizini Başlat
+              </a>
+              <a href="#on-gorusme" class="btn-outline-gold px-7 py-4 rounded-2xl text-sm sm:text-base inline-flex items-center gap-2 font-semibold">
+                📅 Ücretsiz Ön Görüşme
+              </a>
+            </div>
+
+            <!-- 3 Metrik Kartı -->
+            <div class="grid grid-cols-3 gap-3 sm:gap-5 pt-4">
+              <div class="glass-card rounded-2xl p-4 text-center">
+                <div class="font-serif-luxury text-xl sm:text-2xl font-bold text-gold-gradient">1'e 1</div>
+                <div class="text-xs sm:text-sm mt-1" style="color: var(--text-muted);">VIP Program</div>
+              </div>
+              <div class="glass-card rounded-2xl p-4 text-center">
+                <div class="font-serif-luxury text-xl sm:text-2xl font-bold text-gold-gradient">15 Dk</div>
+                <div class="text-xs sm:text-sm mt-1" style="color: var(--text-muted);">Ücretsiz Ön Görüşme</div>
+              </div>
+              <div class="glass-card rounded-2xl p-4 text-center">
+                <div class="font-serif-luxury text-xl sm:text-2xl font-bold text-gold-gradient">%100</div>
+                <div class="text-xs sm:text-sm mt-1" style="color: var(--text-muted);">Etik Gizlilik</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sağ Portre Kartı -->
+          <div class="lg:col-span-5 reveal">
+            <div class="relative mx-auto max-w-md">
+              <!-- Arka Altın Parlama -->
+              <div class="absolute -inset-3 rounded-[2rem] opacity-50 blur-2xl" style="background: radial-gradient(circle, rgba(212,175,55,0.45), transparent 70%);"></div>
+
+              <!-- Altın Çerçeveli Portre Kutusu -->
+              <div class="relative glass-card rounded-[2rem] p-3 border" style="border-color: var(--border-gold);">
+                <div id="portraitContainer" class="relative overflow-hidden rounded-[1.5rem] aspect-[4/5] bg-[#10231C]">
+                  <img
+                    id="nidaPortrait"
+                    src="nida_kara.jpg"
+                    alt="Nida Kara - Profesyonel Yaşam ve Gelişim Koçu"
+                    class="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105"
+                    onerror="handlePortraitFallback()"
+                  />
+                  <!-- Alt Bilgi Şeridi -->
+                  <div class="absolute bottom-4 left-4 right-4 glass-card rounded-2xl p-4 flex items-center justify-between" style="background: rgba(9, 21, 17, 0.78); border-color: rgba(212, 175, 55, 0.35);">
+                    <div>
+                      <p class="font-serif-luxury text-base font-semibold text-[#F8F5EE]">Nida Kara</p>
+                      <p class="text-xs text-[#E8CFA0]">Online & Yüz Yüze VIP Seanslar</p>
+                    </div>
+                    <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-300 bg-emerald-950/70 px-3 py-1 rounded-full border border-emerald-500/30">
+                      <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Aktif
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. NİDA AI — KİŞİSEL ÖN DEĞERLENDİRME ASİSTANI
+         ====================================================================== -->
+    <section id="nida-ai" class="py-20">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-bold uppercase tracking-[0.2em]" style="color: var(--accent-gold);">Yapay Zeka Destekli Deneyim</span>
+          <h2 class="font-serif-luxury text-3xl sm:text-4xl font-bold mt-2">Nida AI — Kişisel Ön Değerlendirme</h2>
+          <p class="mt-3 text-sm sm:text-base" style="color: var(--text-secondary);">
+            Yazmanıza gerek yok. 4 kısa soruya dokunarak cevap verin; Nida AI size özel <strong>30 Günlük Mini Yol Haritanızı</strong> saniyeler içinde oluştursun.
+          </p>
+        </div>
+
+        <!-- Chat Arayüzü -->
+        <div class="glass-card rounded-3xl overflow-hidden border" style="border-color: var(--border-gold);">
+          <!-- Chat Üst Bar -->
+          <div class="px-6 py-4 flex items-center justify-between border-b" style="border-color: var(--border-subtle); background: var(--bg-glass-strong);">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl flex items-center justify-center font-serif-luxury font-bold text-[#091511] bg-gradient-to-br from-[#F3DFA8] to-[#D4AF37] shadow">
+                AI
+              </div>
+              <div>
+                <div class="font-semibold text-sm sm:text-base flex items-center gap-2">
+                  Nida AI Asistan
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                </div>
+                <div class="text-xs" style="color: var(--text-muted);">Nida AI • Çevrimiçi • Kişisel Yol Haritası Motoru</div>
+              </div>
+            </div>
+            <button id="aiRestartTop" class="text-xs font-semibold px-3 py-1.5 rounded-xl btn-outline-gold">
+              🔄 Yeniden Başlat
+            </button>
+          </div>
+
+          <!-- Mesaj Akışı -->
+          <div id="aiChatMessages" class="p-6 space-y-4 min-h-[300px] max-h-[520px] overflow-y-auto">
+            <!-- JS ile doldurulacak -->
+          </div>
+
+          <!-- Seçenek Butonları (Chips) -->
+          <div id="aiOptionsArea" class="px-6 py-5 border-t" style="border-color: var(--border-subtle); background: var(--bg-glass-strong);">
+            <!-- JS ile doldurulacak -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. BENTO GRID HİZMETLERİMİZ
+         ====================================================================== -->
+    <section id="hizmetler" class="py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="text-xs font-bold uppercase tracking-[0.2em]" style="color: var(--accent-gold);">Uzmanlık Alanları</span>
+          <h2 class="font-serif-luxury text-3xl sm:text-4xl font-bold mt-2">Çalışma Alanlarımız</h2>
+          <p class="mt-3 text-sm sm:text-base" style="color: var(--text-secondary);">
+            Her bireyin hikayesi ve hedefi benzersizdir. İhtiyacınıza en uygun çalışma alanını birlikte yapılandırıyoruz.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <!-- Hizmet 1 -->
+          <div class="glass-card glass-card-lift rounded-3xl p-8 flex flex-col justify-between">
+            <div>
+              <span class="inline-block text-xs font-semibold px-3.5 py-1 rounded-full mb-4" style="background: var(--bg-chip); color: var(--accent-gold-light);">
+                60 Dakika • Online / Yüz Yüze
+              </span>
+              <h3 class="font-serif-luxury text-2xl font-bold mb-3">1. Bireysel Yaşam Koçluğu</h3>
+              <p class="text-sm leading-relaxed mb-5" style="color: var(--text-secondary);">
+                Hayatında yön arayışında olan, erteleme alışkanlığını kırıp kendi potansiyelini gerçekleştirmek isteyenler için yapılandırılmış 1'e 1 seanslar.
+              </p>
+              <ul class="space-y-2.5 text-sm mb-7" style="color: var(--text-secondary);">
+                <li class="flex items-start gap-2.5"><span style="color: var(--accent-gold);">✦</span> Yaşam çarkı analizi ve temel değerlerin keşfi</li>
+                <li class="flex items-start gap-2.5"><span style="color: var(--accent-gold);">✦</span> Özgüven, öz-değer ve net karar alma becerileri</li>
+                <li class="flex items-start gap-2.5"><span style="color: var(--accent-gold);">✦</span> Sürdürülebilir günlük rutinler ve disiplin kurma</li>
+                <li class="flex items-start gap-2.5"><span style="color: var(--accent-gold);">✦</span> Haftalık takip ve uygulanabilir aksiyon ödevleri</li>
+              </ul>
+            </div>
+            <button onclick="openServiceWhatsApp('Bireysel Yaşam Koçluğu')" class="btn-outline-gold w-full py-3 rounded-xl text-sm font-semibold">
+              Bilgi Al →
+            </button>
+          </div>
+
+          <!-- Hizmet 2 -->
+          <div class="glass-card glass-card-lift rounded-3xl p-8 flex flex-col justify-between">
+            <div>
+              <span class="inline-block text-xs font-semibold px-3.5 py-1 rounded-full mb-4" style="background: var(--bg-chip); color: var(--accent-gold-light);">
+                60 Dakika • Online / Yüz Yüze
+              </span>
+              <h3 class="font-serif-luxury text-2xl font-bold mb-3">2. Kariyer ve Yönetici Koçluğu</h3>
+              <p class="text-sm leading-relaxed mb-5" style="color: var(--text-secondary);">
+                Kariyerinde sıçrama yapmak, yeni bir yola girmek veya iş-yaşam dengesini korumak isteyen profesyoneller ve yöneticiler için.
+              </p>
+              <ul class="space-y-2.5 text-sm mb-7" style="color: var(--text-secondary);">
+                <li class="flex items-start gap-2.5"><span style="color: var(--accent-gold);">✦</span> Güçlü yönler analizi ve stratejik kariyer haritası</li>
+                <li class="flex items-start gap-2.5"><span style="color: var(--accent-gold);">✦</span> Liderlik, ekip içi iletişim ve delegasyon becerileri</li>
+                <li class="flex items-start gap-2.5"><span style="color: var(--accent-gold);">✦</span> Zaman yönetimi ve tükenmişlik (burnout) önleme</li>
+                <li class="flex items-start gap-2.5"><span style="color: var(--accent-gold);">✦</span> Kritik görüşmelere ve terfi süreçlerine zihinsel hazırlık</li>
+              </ul>
+            </div>
+            <button onclick="openServiceWhatsApp('Kariyer ve Yönetici Koçluğu')" class="btn-outline-gold w-full py-3 rounded-xl text-sm font-semibold">
+              Bilgi Al →
+            </button>
+          </div>
+
+          <!-- Hizmet 3 -->
+          <div class="glass-card glass-card-lift rounded-3xl p-8 flex flex-col justify-between">
+            <div>
+              <span class="inline-block text-xs font-semibold px-3.5 py-1 rounded-full mb-4" style="background: var(--bg-chip); color: var(--accent-gold-light);">
+                60 Dakika • Online / Yüz Yüze
+              </span>
+              <h3 class="font-serif-luxury text-2xl font-bold mb-3">3. İlişki ve İletişim Koçluğu</h3>
+              <p class="text-sm leading-relaxed mb-5" style="color: var(--text-secondary);">
+                Aile, partner ve sosyal çevrenizle daha sağlıklı, net ve çatışmadan uzak bağlar kurmak için derin farkındalık çalışmaları.
+              </p>
+              <ul class="space-y-2.5 text-sm mb-7" style="color: var(--text-secondary);">
+                <li class="flex items-start gap-2.5"><span style="color: var(--accent-gold);">✦</span> Sağlıklı sınır koyma ve suçluluk duymadan "hayır" diyebilme</li>
+                <li class="flex items-start gap-2.5"><span style="color: var(--accent-gold);">✦</span> Empatik dinleme ve etkili ifade teknikleri</li>
+                <li class="flex items-start gap-2.5"><span style="color: var(--accent-gold);">✦</span> Tekrarlayan ilişki döngülerini fark edip dönüştürme</li>
+                <li class="flex items-start gap-2.5"><span style="color: var(--accent-gold);">✦</span> Duygusal denge ve içsel bağımsızlık</li>
+              </ul>
+            </div>
+            <button onclick="openServiceWhatsApp('İlişki ve İletişim Koçluğu')" class="btn-outline-gold w-full py-3 rounded-xl text-sm font-semibold">
+              Bilgi Al →
+            </button>
+          </div>
+
+          <!-- Hizmet 4 -->
+          <div class="glass-card glass-card-lift rounded-3xl p-8 flex flex-col justify-between">
+            <div>
+              <span class="inline-block text-xs font-semibold px-3.5 py-1 rounded-full mb-4" style="background: var(--bg-chip); color: var(--accent-gold-light);">
+                50 Dakika • Online
+              </span>
+              <h3 class="font-serif-luxury text-2xl font-bold mb-3">4. Stres Yönetimi ve Farkındalık</h3>
+              <p class="text-sm leading-relaxed mb-5" style="color: var(--text-secondary);">
+                Yoğun tempo altında zihinsel berraklığını korumak, kaygıyı yönetmek ve iç huzuru güçlendirmek isteyenler için.
+              </p>
+              <ul class="space-y-2.5 text-sm mb-7" style="color: var(--text-secondary);">
+                <li class="flex items-start gap-2.5"><span style="color: var(--accent-gold);">✦</span> Stres tetikleyicilerini tespit etme ve yönetme</li>
+                <li class="flex items-start gap-2.5"><span style="color: var(--accent-gold);">✦</span> Zihin sakinleştirme ve odaklanma pratikleri</li>
+                <li class="flex items-start gap-2.5"><span style="color: var(--accent-gold);">✦</span> Zihinsel yorgunluğu azaltan sabah/akşam rutinleri</li>
+                <li class="flex items-start gap-2.5"><span style="color: var(--accent-gold);">✦</span> Duygusal dayanıklılık geliştirme</li>
+              </ul>
+            </div>
+            <button onclick="openServiceWhatsApp('Stres Yönetimi ve Farkındalık')" class="btn-outline-gold w-full py-3 rounded-xl text-sm font-semibold">
+              Bilgi Al →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. İNTERAKTİF YAŞAM ÇARKI STÜDYOSU
+         ====================================================================== -->
+    <section id="yasam-carki" class="py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-[0.2em]" style="color: var(--accent-gold);">Canlı Farkındalık Aracı</span>
+          <h2 class="font-serif-luxury text-3xl sm:text-4xl font-bold mt-2">Yaşam Çarkı Stüdyosu</h2>
+          <p class="mt-3 text-sm sm:text-base" style="color: var(--text-secondary);">
+            6 temel yaşam alanınızı şu anki memnuniyetinize göre <strong>1 ile 10</strong> arasında puanlayın; anlık denge grafiğinizi ve kişisel özet raporunuzu görün.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-3xl p-6 sm:p-10 grid lg:grid-cols-12 gap-10 items-center">
+          <!-- Sol Sliderlar ve Analiz -->
+          <div class="lg:col-span-6 space-y-5">
+            <div id="wheelSliders" class="space-y-4">
+              <!-- JS ile oluşturulacak -->
+            </div>
+
+            <!-- Anlık Analiz Kutusu -->
+            <div class="rounded-2xl p-5 border" style="background: var(--bg-chip); border-color: var(--border-gold);">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--accent-gold-light);">Anlık Denge Analizi</span>
+                <span id="wheelAvgBadge" class="font-serif-luxury text-lg font-bold text-gold-gradient">6.0 / 10</span>
+              </div>
+              <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+                En güçlü alanınız: <strong id="wheelBest" style="color: var(--text-primary);">-</strong><br />
+                Öncelikli odak alanınız: <strong id="wheelFocus" style="color: var(--accent-gold-light);">-</strong>
+              </p>
+            </div>
+
+            <!-- Aksiyon Butonları -->
+            <div class="grid sm:grid-cols-2 gap-3 pt-1">
+              <button id="wheelWpBtn" class="btn-gold py-3.5 px-5 rounded-xl text-sm">
+                📲 Sonucu WhatsApp'tan Gönder
+              </button>
+              <button id="wheelDownloadBtn" class="btn-outline-gold py-3.5 px-5 rounded-xl text-sm font-semibold">
+                📥 Raporumu İndir (.txt)
+              </button>
+            </div>
+          </div>
+
+          <!-- Sağ Canlı SVG Radar Grafik -->
+          <div class="lg:col-span-6 flex justify-center">
+            <div class="w-full max-w-[420px] aspect-square flex items-center justify-center">
+              <svg id="wheelSvg" viewBox="0 0 400 400" class="w-full h-full overflow-visible"></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. NEFES STÜDYOSU & GÜNÜN FARKINDALIK SORUSU
+         ====================================================================== -->
+    <section id="nefes-studyosu" class="py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="grid lg:grid-cols-2 gap-8">
+          <!-- Sol Kart: 4-4-6 Nefes Stüdyosu -->
+          <div class="glass-card rounded-3xl p-8 sm:p-10 flex flex-col items-center justify-between text-center">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-[0.2em]" style="color: var(--accent-gold);">1 Dakikalık Zihin Dinginliği</span>
+              <h3 class="font-serif-luxury text-2xl sm:text-3xl font-bold mt-2">4-4-6 Nefes Stüdyosu</h3>
+              <p class="text-sm mt-2 max-w-md mx-auto" style="color: var(--text-secondary);">
+                4 saniye nefes al, 4 saniye tut, 6 saniye yavaşça ver. Zihninizi anında sakinleştirmek için başlatın.
+              </p>
+            </div>
+
+            <!-- Nefes Küresi -->
+            <div class="my-10 relative flex items-center justify-center w-52 h-52">
+              <div id="breathOrb" class="breath-orb flex flex-col items-center justify-center text-[#091511]">
+                <span id="breathPhase" class="font-serif-luxury font-bold text-lg">Hazır</span>
+                <span id="breathTimer" class="text-2xl font-bold mt-0.5">4-4-6</span>
+              </div>
+            </div>
+
+            <button id="breathToggleBtn" class="btn-gold px-8 py-3.5 rounded-xl text-sm w-full sm:w-auto">
+              ▶ Egzersizi Başlat
+            </button>
+          </div>
+
+          <!-- Sağ Kart: Günün Farkındalık Sorusu -->
+          <div class="glass-card rounded-3xl p-8 sm:p-10 flex flex-col justify-between">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-[0.2em]" style="color: var(--accent-gold);">Günlük Koçluk Pratiği</span>
+              <h3 class="font-serif-luxury text-2xl sm:text-3xl font-bold mt-2">✨ Günün Farkındalık Sorusu</h3>
+              <p class="text-sm mt-2" style="color: var(--text-secondary);">
+                Kendinize ayıracağınız 30 saniyelik dürüst bir cevap, büyük bir farkındalığın başlangıcı olabilir.
+              </p>
+            </div>
+
+            <div class="my-10 p-7 rounded-2xl border relative" style="background: var(--bg-chip); border-color: var(--border-gold);">
+              <span class="font-serif-luxury text-5xl leading-none opacity-30 absolute top-3 left-4" style="color: var(--accent-gold);">“</span>
+              <p id="dailyQuestionText" class="font-serif-luxury text-xl sm:text-2xl leading-relaxed pt-3 transition-opacity duration-300">
+                Bugün ertelediğin tek bir şeyi yapsaydın, akşam yatağa girerken kendini nasıl hissederdin?
+              </p>
+            </div>
+
+            <div class="flex flex-wrap gap-3">
+              <button id="newQuestionBtn" class="btn-outline-gold px-6 py-3.5 rounded-xl text-sm font-semibold flex-1">
+                🔄 Yeni Soru Çek
+              </button>
+              <a href="#on-gorusme" class="btn-gold px-6 py-3.5 rounded-xl text-sm text-center flex-1">
+                Seans Planla →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         7. VIP KOÇLUK PAKETLERİ
+         ====================================================================== -->
+    <section id="paketler" class="py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="text-xs font-bold uppercase tracking-[0.2em]" style="color: var(--accent-gold);">Programlar</span>
+          <h2 class="font-serif-luxury text-3xl sm:text-4xl font-bold mt-2">VIP Koçluk Paketleri</h2>
+          <p class="mt-3 text-sm sm:text-base" style="color: var(--text-secondary);">
+            Kalıcı dönüşüm için düzenli seans takibi önerilir. Tüm paketlerde seans arası ödev ve mesaj desteği dahildir.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-7 items-stretch">
+          <!-- Paket 1 -->
+          <div class="glass-card glass-card-lift rounded-3xl p-8 flex flex-col justify-between">
+            <div>
+              <span class="inline-block text-xs font-semibold px-3.5 py-1 rounded-full mb-4" style="background: var(--bg-chip); color: var(--accent-gold-light);">
+                Başlangıç • 1 Seans
+              </span>
+              <h3 class="font-serif-luxury text-2xl font-bold mb-2">Tekil Keşif Seansı</h3>
+              <p class="text-sm mb-6" style="color: var(--text-secondary);">
+                Belirli bir konuda hızlı netlik kazanmak veya koçluk sürecini deneyimlemek isteyenler için.
+              </p>
+              <ul class="space-y-3 text-sm mb-8" style="color: var(--text-secondary);">
+                <li>✦ 1 adet 60 dk birebir VIP seans</li>
+                <li>✦ Mevcut durum & farkındalık analizi</li>
+                <li>✦ Kişiye özel aksiyon özeti</li>
+              </ul>
+            </div>
+            <button onclick="openPackageWhatsApp('Tekil Keşif Seansı (1 Seans)')" class="btn-outline-gold w-full py-3.5 rounded-xl text-sm font-semibold">
+              Bu Paketi Seç →
+            </button>
+          </div>
+
+          <!-- Paket 2 (Öne Çıkan) -->
+          <div class="glass-card glass-card-lift rounded-3xl p-8 flex flex-col justify-between relative border-2" style="border-color: var(--accent-gold); box-shadow: 0 20px 60px var(--glow-gold);">
+            <div>
+              <span class="inline-block text-xs font-bold px-3.5 py-1 rounded-full mb-4 bg-gradient-to-r from-[#D4AF37] to-[#E8CFA0] text-[#091511]">
+                ⭐ En Çok Tercih Edilen • 4 Hafta
+              </span>
+              <h3 class="font-serif-luxury text-2xl font-bold mb-2">Odak ve Denge Paketi</h3>
+              <p class="text-sm mb-6" style="color: var(--text-secondary);">
+                Belirlenen ana hedefe ulaşmak ve yeni alışkanlıkları kalıcı hale getirmek için 1 aylık yoğun program.
+              </p>
+              <ul class="space-y-3 text-sm mb-8" style="color: var(--text-secondary);">
+                <li>✦ 4 adet 60 dk birebir VIP seans (Haftada 1)</li>
+                <li>✦ Detaylı kişisel hedef haritası</li>
+                <li>✦ Haftalık ödev ve ilerleme takibi</li>
+                <li>✦ Seans arası WhatsApp desteği</li>
+              </ul>
+            </div>
+            <button onclick="openPackageWhatsApp('Odak ve Denge Paketi (4 Hafta)')" class="btn-gold w-full py-3.5 rounded-xl text-sm">
+              Hemen Başvur →
+            </button>
+          </div>
+
+          <!-- Paket 3 -->
+          <div class="glass-card glass-card-lift rounded-3xl p-8 flex flex-col justify-between">
+            <div>
+              <span class="inline-block text-xs font-semibold px-3.5 py-1 rounded-full mb-4" style="background: var(--bg-chip); color: var(--accent-gold-light);">
+                Kapsamlı • 8 Hafta
+              </span>
+              <h3 class="font-serif-luxury text-2xl font-bold mb-2">Tam Dönüşüm Programı</h3>
+              <p class="text-sm mb-6" style="color: var(--text-secondary);">
+                Kariyer, ilişki ve yaşam dengesinde köklü ve sürdürülebilir değişim hedefleyenler için.
+              </p>
+              <ul class="space-y-3 text-sm mb-8" style="color: var(--text-secondary);">
+                <li>✦ 8 adet 60 dk birebir VIP seans (2 Ay)</li>
+                <li>✦ Kapsamlı yaşam çarkı & değer analizi</li>
+                <li>✦ Ara değerlendirme ve gelişim raporu</li>
+                <li>✦ Öncelikli randevu planlama</li>
+              </ul>
+            </div>
+            <button onclick="openPackageWhatsApp('Tam Dönüşüm Programı (8 Hafta)')" class="btn-outline-gold w-full py-3.5 rounded-xl text-sm font-semibold">
+              Bu Paketi Seç →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         8. DANIŞAN YORUMLARI & SIKÇA SORULAN SORULAR
+         ====================================================================== -->
+    <section id="yorumlar" class="py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="text-xs font-bold uppercase tracking-[0.2em]" style="color: var(--accent-gold);">Gerçek Dönüşümler</span>
+          <h2 class="font-serif-luxury text-3xl sm:text-4xl font-bold mt-2">Danışan Deneyimleri</h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6 mb-20">
+          <!-- Yorum 1 -->
+          <div class="glass-card rounded-3xl p-7 flex flex-col justify-between">
+            <div>
+              <div class="text-[#D4AF37] text-sm tracking-widest mb-4">★★★★★</div>
+              <p class="text-sm italic leading-relaxed mb-6" style="color: var(--text-secondary);">
+                “Kariyer değişikliği konusunda aylardır karar veremiyordum. Nida Hanım ile yaptığımız 4 seans sonunda hem korkularımı aştım hem de net bir yol haritasıyla yeni işime geçtim.”
+              </p>
+            </div>
+            <div class="text-sm font-semibold">
+              Elif Y. <span class="font-normal block text-xs mt-0.5" style="color: var(--text-muted);">Kariyer Koçluğu</span>
+            </div>
+          </div>
+
+          <!-- Yorum 2 -->
+          <div class="glass-card rounded-3xl p-7 flex flex-col justify-between">
+            <div>
+              <div class="text-[#D4AF37] text-sm tracking-widest mb-4">★★★★★</div>
+              <p class="text-sm italic leading-relaxed mb-6" style="color: var(--text-secondary);">
+                “Sınır koymakta çok zorlanıyordum ve sürekli tükenmiş hissediyordum. Seanslardaki samimi ve yargısız yaklaşımı sayesinde hayatımda ilk kez kendime alan açabildim.”
+              </p>
+            </div>
+            <div class="text-sm font-semibold">
+              Mehmet K. <span class="font-normal block text-xs mt-0.5" style="color: var(--text-muted);">Bireysel Yaşam Koçluğu</span>
+            </div>
+          </div>
+
+          <!-- Yorum 3 -->
+          <div class="glass-card rounded-3xl p-7 flex flex-col justify-between">
+            <div>
+              <div class="text-[#D4AF37] text-sm tracking-widest mb-4">★★★★★</div>
+              <p class="text-sm italic leading-relaxed mb-6" style="color: var(--text-secondary);">
+                “Her seans sonrası verilen küçük ama etkili ödevler günlük rutinimi tamamen değiştirdi. Erteleme alışkanlığımdan kurtuldum, enerjim geri geldi.”
+              </p>
+            </div>
+            <div class="text-sm font-semibold">
+              Zeynep A. <span class="font-normal block text-xs mt-0.5" style="color: var(--text-muted);">Odak ve Denge Paketi</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- SSS Akordeon -->
+        <div class="max-w-3xl mx-auto">
+          <h3 class="font-serif-luxury text-2xl sm:text-3xl font-bold text-center mb-8">Sıkça Sorulan Sorular</h3>
+          <div class="space-y-4">
+            <div class="faq-item glass-card rounded-2xl">
+              <button class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between font-semibold text-sm sm:text-base">
+                <span>Yaşam koçluğu ile psikoterapi arasındaki fark nedir?</span>
+                <span class="faq-icon text-xl transition-transform duration-300" style="color: var(--accent-gold);">+</span>
+              </button>
+              <div class="faq-content px-6">
+                <p class="pb-5 text-sm leading-relaxed" style="color: var(--text-secondary);">
+                  Yaşam koçluğu klinik bir tedavi veya terapi değildir. Geçmiş travmaları tedavi etmek yerine, bugünkü durumunuza odaklanarak geleceğe yönelik net hedefler belirlemenize ve harekete geçmenize rehberlik eder.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item glass-card rounded-2xl">
+              <button class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between font-semibold text-sm sm:text-base">
+                <span>Seanslar nasıl gerçekleşiyor?</span>
+                <span class="faq-icon text-xl transition-transform duration-300" style="color: var(--accent-gold);">+</span>
+              </button>
+              <div class="faq-content px-6">
+                <p class="pb-5 text-sm leading-relaxed" style="color: var(--text-secondary);">
+                  Seanslarımız Zoom / Google Meet üzerinden tüm Türkiye ve dünyadan online olarak veya randevu ile yüz yüze gerçekleştirilmektedir.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item glass-card rounded-2xl">
+              <button class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between font-semibold text-sm sm:text-base">
+                <span>Görüşmeler gizli tutuluyor mu?</span>
+                <span class="faq-icon text-xl transition-transform duration-300" style="color: var(--accent-gold);">+</span>
+              </button>
+              <div class="faq-content px-6">
+                <p class="pb-5 text-sm leading-relaxed" style="color: var(--text-secondary);">
+                  Evet. Tüm seans içerikleri, paylaşılan bilgiler ve kişisel notlar uluslararası koçluk etik kuralları çerçevesinde %100 gizlilikle korunur.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item glass-card rounded-2xl">
+              <button class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between font-semibold text-sm sm:text-base">
+                <span>Ücretsiz 15 dakikalık ön görüşmede neler konuşuyoruz?</span>
+                <span class="faq-icon text-xl transition-transform duration-300" style="color: var(--accent-gold);">+</span>
+              </button>
+              <div class="faq-content px-6">
+                <p class="pb-5 text-sm leading-relaxed" style="color: var(--text-secondary);">
+                  Kısaca mevcut durumunuzu ve beklentilerinizi dinliyoruz, birlikte çalışmaya uygunluğu değerlendirip size en uygun seans planını netleştiriyoruz. Hiçbir taahhüt gerektirmez.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         9. ÜCRETSİZ ÖN GÖRÜŞME FORMU
+         ====================================================================== -->
+    <section id="on-gorusme" class="py-20">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="glass-card rounded-3xl p-8 sm:p-12 border" style="border-color: var(--border-gold);">
+          <div class="text-center max-w-xl mx-auto mb-10">
+            <span class="text-xs font-bold uppercase tracking-[0.2em]" style="color: var(--accent-gold);">İlk Adımı Atın</span>
+            <h2 class="font-serif-luxury text-3xl sm:text-4xl font-bold mt-2">Ücretsiz 15 Dakikalık Ön Görüşme</h2>
+            <p class="mt-3 text-sm sm:text-base" style="color: var(--text-secondary);">
+              Formu doldurun, talebiniz tek tıkla doğrudan WhatsApp üzerinden Nida Hanım'a iletilsin.
+            </p>
+          </div>
+
+          <form id="consultationForm" class="space-y-5" novalidate>
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider mb-2" style="color: var(--text-muted);">Adınız Soyadınız *</label>
+                <input id="formName" type="text" placeholder="Örn: Ayşe Yılmaz" class="luxury-input w-full px-4 py-3.5 rounded-xl text-sm" required />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider mb-2" style="color: var(--text-muted);">Telefon Numaranız *</label>
+                <input id="formPhone" type="tel" placeholder="Örn: 05XX XXX XX XX" class="luxury-input w-full px-4 py-3.5 rounded-xl text-sm" required />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider mb-2" style="color: var(--text-muted);">İlgilendiğiniz Hizmet</label>
+                <select id="formService" class="luxury-input w-full px-4 py-3.5 rounded-xl text-sm">
+                  <option value="Bireysel Yaşam Koçluğu">Bireysel Yaşam Koçluğu</option>
+                  <option value="Kariyer ve Yönetici Koçluğu">Kariyer ve Yönetici Koçluğu</option>
+                  <option value="İlişki ve İletişim Koçluğu">İlişki ve İletişim Koçluğu</option>
+                  <option value="Stres Yönetimi ve Farkındalık">Stres Yönetimi ve Farkındalık</option>
+                  <option value="Odak ve Denge Paketi (4 Hafta)">Odak ve Denge Paketi (4 Hafta)</option>
+                  <option value="Tam Dönüşüm Programı (8 Hafta)">Tam Dönüşüm Programı (8 Hafta)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider mb-2" style="color: var(--text-muted);">Görüşme Tercihi</label>
+                <select id="formFormat" class="luxury-input w-full px-4 py-3.5 rounded-xl text-sm">
+                  <option value="Online (Zoom / Google Meet)">Online (Zoom / Google Meet)</option>
+                  <option value="Yüz Yüze">Yüz Yüze</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider mb-2" style="color: var(--text-muted);">Kısa Notunuz / Uygun Saatler</label>
+              <textarea id="formNote" rows="3" placeholder="Örn: Hafta içi akşam 19:00 sonrası uygunum..." class="luxury-input w-full px-4 py-3.5 rounded-xl text-sm"></textarea>
+            </div>
+
+            <!-- Inline Hata / Bilgi Mesajı -->
+            <div id="formFeedback" class="hidden text-sm px-4 py-3 rounded-xl font-medium"></div>
+
+            <button type="submit" class="btn-gold w-full py-4 rounded-xl text-sm sm:text-base">
+              📲 WhatsApp ile Ön Görüşme Talebi Gönder
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="border-t py-12 mt-10" style="border-color: var(--border-subtle); background: var(--bg-glass-strong);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+      <div class="font-serif-luxury text-2xl font-bold text-gold-gradient">Nida Kara | Yaşam Koçluğu</div>
+      <p class="text-sm" style="color: var(--text-muted);">Online (Tüm Türkiye & Dünya) • Yüz Yüze VIP Seanslar</p>
+      <div class="flex flex-wrap justify-center gap-6 text-sm font-medium pt-2" style="color: var(--text-secondary);">
+        <a id="footerEmail" href="#" class="hover:text-[#D4AF37] transition-colors">📧 E-posta</a>
+        <a id="footerIg" href="#" target="_blank" rel="noopener" class="hover:text-[#D4AF37] transition-colors">📸 Instagram</a>
+        <a id="footerWp" href="#" target="_blank" rel="noopener" class="hover:text-[#D4AF37] transition-colors">💬 WhatsApp</a>
+      </div>
+      <p class="text-xs pt-4" style="color: var(--text-muted);">© 2026 Nida Kara Yaşam Koçluğu. Tüm hakları saklıdır.</p>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       SAĞ ALT SABİT WHATSAPP BUTONU
+       ======================================================================== -->
+  <a id="floatingWpBtn" href="#" target="_blank" rel="noopener" class="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-5 py-3.5 rounded-full bg-[#1E9E52] hover:bg-[#178242] text-white font-semibold text-sm shadow-2xl transition-transform hover:scale-105">
+    <span>💬</span>
+    <span class="hidden sm:inline">WhatsApp'tan Yazın</span>
+  </a>
+
+  <!-- ========================================================================
+       JAVASCRIPT UYGULAMA MANTIĞI
+       ======================================================================== -->
+  <script>
+    // ========================================================================
+    // YAPILANDIRMA SABİTLERİ (Nida Hocam'ın gerçek bilgilerini buradan güncelleyin)
+    // ========================================================================
+    const WHATSAPP_NO = "905000000000";       // Başında + veya 0 olmadan 905XXXXXXXXX
+    const INSTAGRAM_HANDLE = "nidakarakocluk"; // @ olmadan kullanıcı adı
+    const EMAIL_ADRES = "iletisim@nidakara.com";
+
+    // WhatsApp yardımcı fonksiyonu
+    function buildWhatsAppUrl(message) {
+      return `https://wa.me/${WHATSAPP_NO}?text=${encodeURIComponent(message)}`;
+    }
+
+    function openServiceWhatsApp(serviceName) {
+      const msg = `Merhaba Nida Hanım, "${serviceName}" hakkında detaylı bilgi ve ücretsiz ön görüşme talep ediyorum.`;
+      window.open(buildWhatsAppUrl(msg), "_blank", "noopener");
+    }
+
+    function openPackageWhatsApp(packageName) {
+      const msg = `Merhaba Nida Hanım, "${packageName}" programına başvurmak ve ücretsiz 15 dakikalık ön görüşme planlamak istiyorum.`;
+      window.open(buildWhatsAppUrl(msg), "_blank", "noopener");
+    }
+
+    // Footer & Floating WhatsApp linklerini bağla
+    document.getElementById("footerEmail").href = `mailto:${EMAIL_ADRES}`;
+    document.getElementById("footerEmail").textContent = `📧 ${EMAIL_ADRES}`;
+    document.getElementById("footerIg").href = `https://instagram.com/${INSTAGRAM_HANDLE}`;
+    document.getElementById("footerIg").textContent = `📸 @${INSTAGRAM_HANDLE}`;
+    document.getElementById("footerWp").href = buildWhatsAppUrl("Merhaba Nida Hanım, yaşam koçluğu hakkında bilgi almak istiyorum.");
+    document.getElementById("floatingWpBtn").href = buildWhatsAppUrl("Merhaba Nida Hanım, yaşam koçluğu hakkında bilgi almak istiyorum.");
+
+    // ========================================================================
+    // PORTRE FALLBACK (Önizlemede nida_kara.jpg yoksa şık NK monogramı göster)
+    // ========================================================================
+    function handlePortraitFallback() {
+      const container = document.getElementById("portraitContainer");
+      container.innerHTML = `
+        <div class="w-full h-full flex flex-col items-center justify-center p-8 text-center" style="background: radial-gradient(circle at 30% 20%, #1B4D3E 0%, #091511 75%);">
+          <div class="w-28 h-28 rounded-3xl flex items-center justify-center font-serif-luxury text-5xl font-bold text-[#091511] bg-gradient-to-br from-[#F3DFA8] via-[#D4AF37] to-[#A67C1E] shadow-2xl mb-6">
+            NK
+          </div>
+          <h3 class="font-serif-luxury text-2xl font-bold text-[#F8F5EE]">Nida Kara</h3>
+          <p class="text-xs uppercase tracking-[0.25em] text-[#E8CFA0] mt-2">Profesyonel Yaşam Koçu</p>
+          <p class="text-xs text-[#93A69C] mt-6 max-w-xs">
+            (GitHub'a <strong>nida_kara.jpg</strong> dosyası eklendiğinde portre fotoğrafı burada otomatik görünür.)
+          </p>
+        </div>
+      `;
+    }
+
+    // ========================================================================
+    // TEMA DEĞİŞTİRİCİ (VIP Gece Zümrüt <-> Sıcak Krem)
+    // ========================================================================
+    const themeToggleBtn = document.getElementById("themeToggle");
+    const htmlEl = document.documentElement;
+
+    function applyTheme(theme) {
+      htmlEl.setAttribute("data-theme", theme);
+      themeToggleBtn.textContent = theme === "dark" ? "☀️" : "🌙";
+      renderWheelSvg(); // Radar renklerini güncelle
+    }
+
+    themeToggleBtn.addEventListener("click", () => {
+      const current = htmlEl.getAttribute("data-theme");
+      applyTheme(current === "dark" ? "light" : "dark");
+    });
+
+    // ========================================================================
+    // MOBİL MENÜ
+    // ========================================================================
+    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    mobileMenuBtn.addEventListener("click", () => {
+      mobileMenu.classList.toggle("hidden");
+    });
+    document.querySelectorAll(".mobile-link").forEach((link) => {
+      link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+    });
+
+    // ========================================================================
+    // SCROLL REVEAL (IntersectionObserver)
+    // ========================================================================
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    // ========================================================================
+    // NİDA AI — 4 ADIMLI TIKLAMALI ÖN DEĞERLENDİRME ASİSTANI
+    // ========================================================================
+    const aiChatMessages = document.getElementById("aiChatMessages");
+    const aiOptionsArea = document.getElementById("aiOptionsArea");
+
+    const aiSteps = [
+      {
+        key: "focus",
+        question: "Merhaba! Ben Nida AI ✨ Size özel 30 günlük mini yol haritanızı hazırlamam için ilk sorum: Şu an hayatınızda en çok hangi alanda dönüşüm istiyorsunuz?",
+        options: [
+          "Bireysel Yaşam & Özgüven",
+          "Kariyer & Liderlik",
+          "İlişkiler & Sınır Koyma",
+          "Stres & İç Huzur"
+        ]
+      },
+      {
+        key: "blocker",
+        question: "Harika bir başlangıç. Peki bu alanda ilerlemenizi şu an en çok zorlayan engel hangisi?",
+        options: [
+          "Erteleme ve yönsüzlük",
+          "Tükenmişlik ve zaman baskısı",
+          "Hayır diyememe ve duygusal yük",
+          "Kararsızlık ve değişim korkusu"
+        ]
+      },
+      {
+        key: "pace",
+        question: "Anlıyorum. Hedeflediğiniz dönüşüm temposu nasıl olsun istersiniz?",
+        options: [
+          "Hızlı netlik — 1 Seans",
+          "Düzenli alışkanlık — 4 Hafta",
+          "Köklü dönüşüm — 8 Hafta"
+        ]
+      },
+      {
+        key: "format",
+        question: "Son soru: Nida Hanım ile görüşmelerinizi hangi formatta yapmayı tercih edersiniz?",
+        options: [
+          "Online (Zoom / Google Meet)",
+          "Yüz Yüze"
+        ]
+      }
+    ];
+
+    let aiStepIndex = 0;
+    let aiAnswers = {};
+
+    function appendAiBubble(htmlContent, isUser = false) {
+      const wrapper = document.createElement("div");
+      wrapper.className = `flex ${isUser ? "justify-end" : "justify-start"}`;
+      const bubble = document.createElement("div");
+      bubble.className = isUser
+        ? "max-w-[85%] px-5 py-3.5 rounded-2xl rounded-br-sm text-sm font-semibold text-[#091511] bg-gradient-to-r from-[#E8CFA0] to-[#D4AF37] shadow"
+        : "max-w-[90%] px-5 py-3.5 rounded-2xl rounded-bl-sm text-sm leading-relaxed border";
+      if (!isUser) {
+        bubble.style.background = "var(--bg-chip)";
+        bubble.style.borderColor = "var(--border-subtle)";
+      }
+      bubble.innerHTML = htmlContent;
+      wrapper.appendChild(bubble);
+      aiChatMessages.appendChild(wrapper);
+      aiChatMessages.scrollTop = aiChatMessages.scrollHeight;
+      return wrapper;
+    }
+
+    function showTypingIndicator() {
+      return appendAiBubble(`
+        <span class="inline-flex items-center gap-1.5 py-1">
+          <span class="typing-dot"></span>
+          <span class="typing-dot"></span>
+          <span class="typing-dot"></span>
+        </span>
+      `);
+    }
+
+    function renderAiStep() {
+      const step = aiSteps[aiStepIndex];
+      aiOptionsArea.innerHTML = "";
+      const typingEl = showTypingIndicator();
+
+      setTimeout(() => {
+        typingEl.remove();
+        appendAiBubble(step.question);
+
+        const chipsWrap = document.createElement("div");
+        chipsWrap.className = "flex flex-wrap gap-2.5";
+
+        step.options.forEach((opt) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all hover:scale-[1.02]";
+          btn.style.background = "var(--bg-chip)";
+          btn.style.borderColor = "var(--border-gold)";
+          btn.style.color = "var(--text-primary)";
+          btn.textContent = opt;
+          btn.addEventListener("click", () => handleAiChoice(step.key, opt));
+          chipsWrap.appendChild(btn);
+        });
+
+        aiOptionsArea.appendChild(chipsWrap);
+      }, 550);
+    }
+
+    function handleAiChoice(key, value) {
+      aiAnswers[key] = value;
+      appendAiBubble(value, true);
+      aiOptionsArea.innerHTML = "";
+      aiStepIndex++;
+
+      if (aiStepIndex < aiSteps.length) {
+        renderAiStep();
+      } else {
+        generateAiRoadmap();
+      }
+    }
+
+    function generateAiRoadmap() {
+      const loadingEl = appendAiBubble(`
+        <div class="flex items-center gap-3">
+          <span class="typing-dot"></span>
+          <span class="font-medium">Yapay zeka yol haritanız hazırlanıyor...</span>
+        </div>
+      `);
+
+      setTimeout(() => {
+        loadingEl.remove();
+
+        // Önerilen program eşleştirmesi
+        let recommendedPkg = "Odak ve Denge Paketi (4 Hafta)";
+        if (aiAnswers.pace.includes("1 Seans")) recommendedPkg = "Tekil Keşif Seansı (1 Seans)";
+        if (aiAnswers.pace.includes("8 Hafta")) recommendedPkg = "Tam Dönüşüm Programı (8 Hafta)";
+
+        // Odak alanına özel 4 haftalık adımlar
+        const weekPlans = {
+          "Bireysel Yaşam & Özgüven": [
+            "Hafta 1: Yaşam Çarkı röntgeni ve öz-değer blokajlarını tespit etme",
+            "Hafta 2: Erteleme döngüsünü kıran 15 dakikalık mikro disiplin rutini",
+            "Hafta 3: Net karar alma çerçevesi ve özgüvenli eylem adımları",
+            "Hafta 4: Kalıcı alışkanlık değerlendirmesi ve yeni dönem hedef haritası"
+          ],
+          "Kariyer & Liderlik": [
+            "Hafta 1: Güçlü yönler envanteri ve stratejik kariyer konumlandırma",
+            "Hafta 2: Zaman yönetimi, delegasyon ve tükenmişlik kalkanı kurma",
+            "Hafta 3: Etkin liderlik iletişimi ve kritik görüşme provası",
+            "Hafta 4: 90 günlük kariyer aksiyon planı ve performans takibi"
+          ],
+          "İlişkiler & Sınır Koyma": [
+            "Hafta 1: Tekrarlayan ilişki döngülerini ve duygusal tetikleyicileri fark etme",
+            "Hafta 2: Suçluluk duymadan sağlıklı 'Hayır' diyebilme pratikleri",
+            "Hafta 3: Empatik dinleme ve net, çatışmasız ifade dili geliştirme",
+            "Hafta 4: Duygusal bağımsızlık ve sürdürülebilir ilişki dengesi"
+          ],
+          "Stres & İç Huzur": [
+            "Hafta 1: Stres tetikleyicileri haritası ve enerji kaçaklarını durdurma",
+            "Hafta 2: 4-4-6 nefes protokolü ve zihin sakinleştirme sabah/akşam rutini",
+            "Hafta 3: Kaygı yönetimi ve zihinsel berraklık egzersizleri",
+            "Hafta 4: Duygusal dayanıklılık ve dengeli yaşam ritmi oturtma"
+          ]
+        };
+
+        const steps = weekPlans[aiAnswers.focus] || weekPlans["Bireysel Yaşam & Özgüven"];
+
+        appendAiBubble(`
+          <div class="space-y-3">
+            <div class="text-xs font-bold uppercase tracking-widest" style="color: var(--accent-gold);">✨ Size Özel 30 Günlük Mini Yol Haritası</div>
+            <div class="font-serif-luxury text-lg font-bold">${aiAnswers.focus} • ${recommendedPkg}</div>
+            <p class="text-xs" style="color: var(--text-muted);">
+              <strong>Öncelikli Engel:</strong> ${aiAnswers.blocker} &nbsp;|&nbsp; <strong>Format:</strong> ${aiAnswers.format}
+            </p>
+            <ul class="space-y-1.5 text-xs sm:text-sm pt-1">
+              ${steps.map((s) => `<li><span style="color: var(--accent-gold);">✦</span> ${s}</li>`).join("")}
+            </ul>
+          </div>
+        `);
+
+        const wpMsg =
+          `Merhaba Nida Hanım, sitenizdeki Nida AI ön değerlendirmesini tamamladım.\n` +
+          `• Odak Alanım: ${aiAnswers.focus}\n` +
+          `• En Büyük Engelim: ${aiAnswers.blocker}\n` +
+          `• Önerilen Program: ${recommendedPkg}\n` +
+          `• Görüşme Tercihi: ${aiAnswers.format}\n` +
+          `Ücretsiz 15 dakikalık ön görüşme planlayabilir miyiz?`;
+
+        aiOptionsArea.innerHTML = `
+          <div class="flex flex-wrap gap-3">
+            <a href="${buildWhatsAppUrl(wpMsg)}" target="_blank" rel="noopener" class="btn-gold px-6 py-3.5 rounded-xl text-sm flex-1 text-center">
+              📲 Bu AI Analizini WhatsApp'tan Gönder
+            </a>
+            <button id="aiRestartBottom" type="button" class="btn-outline-gold px-6 py-3.5 rounded-xl text-sm font-semibold">
+              🔄 Yeniden Başlat
+            </button>
+          </div>
+        `;
+        document.getElementById("aiRestartBottom").addEventListener("click", resetAiChat);
+      }, 1100);
+    }
+
+    function resetAiChat() {
+      aiStepIndex = 0;
+      aiAnswers = {};
+      aiChatMessages.innerHTML = "";
+      renderAiStep();
+    }
+
+    document.getElementById("aiRestartTop").addEventListener("click", resetAiChat);
+    resetAiChat();
+
+    // ========================================================================
+    // YAŞAM ÇARKI STÜDYOSU (CANLI SVG RADAR GRAFİK + RAPOR İNDİRME)
+    // ========================================================================
+    const wheelData = [
+      { key: "Kariyer", icon: "💼", value: 6 },
+      { key: "İlişkiler", icon: "❤️", value: 7 },
+      { key: "Sağlık", icon: "🌿", value: 5 },
+      { key: "Finans", icon: "💰", value: 6 },
+      { key: "Gelişim", icon: "📚", value: 7 },
+      { key: "Huzur", icon: "🧘", value: 5 }
+    ];
+
+    const wheelSlidersContainer = document.getElementById("wheelSliders");
+
+    function initWheelSliders() {
+      wheelSlidersContainer.innerHTML = "";
+      wheelData.forEach((item, idx) => {
+        const row = document.createElement("div");
+        row.innerHTML = `
+          <div class="flex items-center justify-between text-sm mb-1.5">
+            <span class="font-medium">${item.icon} ${item.key}</span>
+            <span id="val-${idx}" class="font-bold" style="color: var(--accent-gold-light);">${item.value} / 10</span>
+          </div>
+          <input type="range" min="1" max="10" value="${item.value}" data-idx="${idx}" class="gold-slider" />
+        `;
+        wheelSlidersContainer.appendChild(row);
+      });
+
+      wheelSlidersContainer.querySelectorAll("input[type='range']").forEach((slider) => {
+        slider.addEventListener("input", (e) => {
+          const idx = Number(e.target.dataset.idx);
+          const val = Number(e.target.value);
+          wheelData[idx].value = val;
+          document.getElementById(`val-${idx}`).textContent = `${val} / 10`;
+          renderWheelSvg();
+        });
+      });
+    }
+
+    function renderWheelSvg() {
+      const svg = document.getElementById("wheelSvg");
+      const cx = 200, cy = 200, rMax = 135;
+      const n = wheelData.length;
+      const style = getComputedStyle(document.documentElement);
+      const gridColor = style.getPropertyValue("--radar-grid").trim();
+      const fillColor = style.getPropertyValue("--radar-fill").trim();
+      const strokeColor = style.getPropertyValue("--radar-stroke").trim();
+      const labelColor = style.getPropertyValue("--radar-label").trim();
+
+      let html = "";
+      // Halkalar
+      [2, 4, 6, 8, 10].forEach((lvl) => {
+        const r = rMax * (lvl / 10);
+        html += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${gridColor}" stroke-width="1.2" stroke-dasharray="3,4" />`;
+      });
+
+      const points = [];
+      wheelData.forEach((item, i) => {
+        const angle = ((i * (360 / n) - 90) * Math.PI) / 180;
+        const xEnd = cx + rMax * Math.cos(angle);
+        const yEnd = cy + rMax * Math.sin(angle);
+        html += `<line x1="${cx}" y1="${cy}" x2="${xEnd}" y2="${yEnd}" stroke="${gridColor}" stroke-width="1.2" />`;
+
+        const xLbl = cx + (rMax + 34) * Math.cos(angle);
+        const yLbl = cy + (rMax + 26) * Math.sin(angle) + 4;
+        html += `<text x="${xLbl}" y="${yLbl}" text-anchor="middle" font-size="12" font-weight="600" fill="${labelColor}" font-family="Plus Jakarta Sans, sans-serif">${item.key} (${item.value})</text>`;
+
+        const rVal = rMax * (item.value / 10);
+        const px = cx + rVal * Math.cos(angle);
+        const py = cy + rVal * Math.sin(angle);
+        points.push({ px, py });
+      });
+
+      const polyStr = points.map((p) => `${p.px},${p.py}`).join(" ");
+      html += `<polygon points="${polyStr}" fill="${fillColor}" stroke="${strokeColor}" stroke-width="2.6" stroke-linejoin="round" />`;
+      points.forEach((p) => {
+        html += `<circle cx="${p.px}" cy="${p.py}" r="5" fill="#D4AF37" stroke="#091511" stroke-width="2" />`;
+      });
+
+      svg.innerHTML = html;
+
+      // Analiz güncelleme
+      const avg = wheelData.reduce((acc, cur) => acc + cur.value, 0) / n;
+      const best = wheelData.reduce((a, b) => (a.value >= b.value ? a : b));
+      const focus = wheelData.reduce((a, b) => (a.value <= b.value ? a : b));
+
+      document.getElementById("wheelAvgBadge").textContent = `${avg.toFixed(1)} / 10`;
+      document.getElementById("wheelBest").textContent = `${best.key} (${best.value}/10)`;
+      document.getElementById("wheelFocus").textContent = `${focus.key} (${focus.value}/10)`;
+    }
+
+    document.getElementById("wheelWpBtn").addEventListener("click", () => {
+      const avg = (wheelData.reduce((a, b) => a + b.value, 0) / wheelData.length).toFixed(1);
+      const focus = wheelData.reduce((a, b) => (a.value <= b.value ? a : b));
+      const msg =
+        `Merhaba Nida Hanım, Yaşam Çarkı Stüdyosu testini tamamladım.\n` +
+        `• Ortalama Denge Puanım: ${avg}/10\n` +
+        `• Öncelikli Odak Alanım: ${focus.key} (${focus.value}/10)\n` +
+        `Sonucumu ücretsiz 15 dakikalık ön görüşmede birlikte değerlendirebilir miyiz?`;
+      window.open(buildWhatsAppUrl(msg), "_blank", "noopener");
+    });
+
+    document.getElementById("wheelDownloadBtn").addEventListener("click", () => {
+      const avg = (wheelData.reduce((a, b) => a + b.value, 0) / wheelData.length).toFixed(1);
+      const best = wheelData.reduce((a, b) => (a.value >= b.value ? a : b));
+      const focus = wheelData.reduce((a, b) => (a.value <= b.value ? a : b));
+      const content =
+        `NİDA KARA YAŞAM KOÇLUĞU - YAŞAM ÇARKI ÖZET RAPORU\n` +
+        `==================================================\n` +
+        wheelData.map((d) => `- ${d.key}: ${d.value}/10`).join("\n") +
+        `\n\nOrtalama Puan: ${avg}/10\n` +
+        `En Güçlü Alan: ${best.key} (${best.value}/10)\n` +
+        `Öncelikli Odak Alanı: ${focus.key} (${focus.value}/10)\n\n` +
+        `WhatsApp İletişim: https://wa.me/${WHATSAPP_NO}\n`;
+
+      const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "nida_kara_yasam_carki_raporum.txt";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    initWheelSliders();
+    renderWheelSvg();
+
+    // ========================================================================
+    // 4-4-6 NEFES STÜDYOSU
+    // ========================================================================
+    const breathOrb = document.getElementById("breathOrb");
+    const breathPhase = document.getElementById("breathPhase");
+    const breathTimer = document.getElementById("breathTimer");
+    const breathToggleBtn = document.getElementById("breathToggleBtn");
+
+    let breathRunning = false;
+    let breathInterval = null;
+    const phases = [
+      { label: "Nefes Al", seconds: 4, scale: 1.22, duration: "4s" },
+      { label: "Tut", seconds: 4, scale: 1.22, duration: "0.4s" },
+      { label: "Yavaşça Ver", seconds: 6, scale: 0.72, duration: "6s" }
+    ];
+    let currentPhaseIdx = 0;
+    let remainingSec = 0;
+
+    function runBreathPhase() {
+      const p = phases[currentPhaseIdx];
+      remainingSec = p.seconds;
+      breathPhase.textContent = p.label;
+      breathTimer.textContent = remainingSec;
+      breathOrb.style.transition = `transform ${p.duration} ease-in-out`;
+      breathOrb.style.transform = `scale(${p.scale})`;
+    }
+
+    breathToggleBtn.addEventListener("click", () => {
+      if (!breathRunning) {
+        breathRunning = true;
+        currentPhaseIdx = 0;
+        breathToggleBtn.textContent = "⏹ Durdur";
+        runBreathPhase();
+
+        breathInterval = setInterval(() => {
+          remainingSec--;
+          if (remainingSec <= 0) {
+            currentPhaseIdx = (currentPhaseIdx + 1) % phases.length;
+            runBreathPhase();
+          } else {
+            breathTimer.textContent = remainingSec;
+          }
+        }, 1000);
+      } else {
+        breathRunning = false;
+        clearInterval(breathInterval);
+        breathToggleBtn.textContent = "▶ Egzersizi Başlat";
+        breathPhase.textContent = "Hazır";
+        breathTimer.textContent = "4-4-6";
+        breathOrb.style.transition = "transform 0.6s ease";
+        breathOrb.style.transform = "scale(0.75)";
+      }
+    });
+
+    // ========================================================================
+    // GÜNÜN FARKINDALIK SORUSU
+    // ========================================================================
+    const dailyQuestions = [
+      "Bugün ertelediğin tek bir şeyi yapsaydın, akşam yatağa girerken kendini nasıl hissederdin?",
+      "Başkalarının beklentilerini bir kenara bıraksan, şu an hayatında neyi farklı yapardın?",
+      "Son bir aydır enerjini en çok tüketen şey ne ve buna bugün nasıl küçük bir sınır koyabilirsin?",
+      "1 yıl sonraki halin bugünkü sana tek bir tavsiye verseydi, bu ne olurdu?",
+      "Korkmasaydın ve başarısızlık ihtimali olmasaydı, ilk atacağın adım ne olurdu?",
+      "Hayatında şu an 'evet' dediğin ama aslında 'hayır' demek istediğin ne var?",
+      "Kendini en güçlü, en dingin ve en özgün hissettiğin anlarda ne yapıyor oluyorsun?",
+      "Bugün kendine gösterebileceğin en küçük şefkat adımı ne olurdu?"
+    ];
+    let currentQuestionIdx = 0;
+    const dailyQuestionText = document.getElementById("dailyQuestionText");
+
+    document.getElementById("newQuestionBtn").addEventListener("click", () => {
+      dailyQuestionText.style.opacity = "0";
+      setTimeout(() => {
+        let nextIdx;
+        do {
+          nextIdx = Math.floor(Math.random() * dailyQuestions.length);
+        } while (nextIdx === currentQuestionIdx);
+        currentQuestionIdx = nextIdx;
+        dailyQuestionText.textContent = dailyQuestions[currentQuestionIdx];
+        dailyQuestionText.style.opacity = "1";
+      }, 250);
+    });
+
+    // ========================================================================
+    // SSS AKORDEON
+    // ========================================================================
+    document.querySelectorAll(".faq-trigger").forEach((trigger) => {
+      trigger.addEventListener("click", () => {
+        const item = trigger.parentElement;
+        const isOpen = item.classList.contains("open");
+        document.querySelectorAll(".faq-item").forEach((i) => i.classList.remove("open"));
+        if (!isOpen) item.classList.add("open");
+      });
+    });
+
+    // ========================================================================
+    // ÜCRETSİZ ÖN GÖRÜŞME FORMU
+    // ========================================================================
+    const consultationForm = document.getElementById("consultationForm");
+    const formFeedback = document.getElementById("formFeedback");
+
+    consultationForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("formName").value.trim();
+      const phone = document.getElementById("formPhone").value.trim();
+      const service = document.getElementById("formService").value;
+      const format = document.getElementById("formFormat").value;
+      const note = document.getElementById("formNote").value.trim();
+
+      if (!name || !phone) {
+        formFeedback.textContent = "Lütfen Adınız Soyadınız ve Telefon Numaranız alanlarını doldurun.";
+        formFeedback.className = "text-sm px-4 py-3 rounded-xl font-medium bg-red-500/15 text-red-400 border border-red-500/30";
+        return;
+      }
+
+      formFeedback.textContent = `Teşekkürler ${name}! Talebiniz hazırlandı, WhatsApp yönlendirmesi açılıyor...`;
+      formFeedback.className = "text-sm px-4 py-3 rounded-xl font-medium bg-emerald-500/15 text-emerald-400 border border-emerald-500/30";
+
+      const msg =
+        `Merhaba Nida Hanım, ücretsiz 15 dakikalık ön görüşme talep ediyorum.\n` +
+        `• Ad Soyad: ${name}\n` +
+        `• Telefon: ${phone}\n` +
+        `• Hizmet: ${service}\n` +
+        `• Tercih: ${format}\n` +
+        `• Not: ${note || "Belirtilmedi"}`;
+
+      window.open(buildWhatsAppUrl(msg), "_blank", "noopener");
+    });
+  </script>
+</body>
+</html>
